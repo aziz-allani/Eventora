@@ -8,6 +8,7 @@
 
 <?PHP
 	include "../controller/reclamationC.php";
+    include "../controller/reponseC.php";
 	$utilisateurC=new reclamationC();
 	$listeUsers=$utilisateurC->afficherReclamations();
 
@@ -398,6 +399,7 @@
                                             <th>Message</th>
 				                            <th>supprimer</th>
 				                            <th>modifier</th>
+                                            <th>Reply</th>
 			                               </tr>
 
 			                                <?PHP
@@ -419,14 +421,16 @@
                                         </td>
 					                   <td>
 						            <a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
-                                    
-
 					                  </td>
+                                      <td><a href="ajouterreponse.php?idr="> Reply </a></td>
 				                        </tr>
 			                            <?PHP
                                              }
 			                             ?>
                                             </table>
+                                    <hr>
+                                            <button><a href="afficherfront.php">Front page</a></button>
+        
                                 </div>
                             </div>
                         </div>

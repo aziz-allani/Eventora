@@ -131,6 +131,7 @@
     Intro Section
   ============================-->
   <button><a href="ajouterreclamation.php">Retour</a></button>
+  
         <hr>
         
         <section id="Report" class="wow fadeInUp">
@@ -155,6 +156,8 @@
                                             <th>Message</th>
 				                            
 				                            <th>modifier</th>
+                                            <th>afficher reponse</th>
+
 			                               </tr>
 
 			                                <?PHP
@@ -171,6 +174,11 @@
 					                   
 					                   <td>
 						            <a href="modifierfront.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
+                                    
+
+					                  </td>
+                                      <td>
+						            <a href="afficherreponse.php?id=">  reponse </a>
                                     
 
 					                  </td>

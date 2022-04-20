@@ -1,0 +1,105 @@
+<?PHP
+	include "../config2.php";
+	require_once '../model/reponse.php';
+
+	class reponseC {
+		
+		function ajouterReponse($Utilisateur){
+			$sql="INSERT INTO reponse ( reponseR,reponse) 
+			VALUES ( :reponseR, :reponse)";
+			$db = config2::getConnexion();
+			try{
+				$query = $db->prepare($sql);
+			
+				$query->execute([
+					
+					'reponseR' => $Utilisateur->getReponseR(),
+					'reponse' => $Utilisateur->getReponse()
+				]);			
+			}
+			catch (Exception $e){
+				echo 'Erreur: '.$e->getMessage();
+			}			
+		}
+		
+		function afficherReponse(){
+			
+			$sql="SELECT * FROM reponse ORDER BY idr DESC LIMIT 1";
+			$db = config2::getConnexion();
+			try{
+				$liste = $db->query($sql);
+				return $liste;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}	
+		}
+
+	
+
+		function supprimerReponse($id){
+			$sql="DELETE FROM reponse WHERE idr= :idr";
+			$db = config2::getConnexion();
+			$req=$db->prepare($sql);
+			$req->bindValue(':idr',$id);
+			try{
+				$req->execute();
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}
+		}
+		function modifierReponse($Utilisateur, $id){
+			try {
+				$db = config2::getConnexion();
+				$query = $db->prepare(
+					'UPDATE reponse SET 
+						
+						reponseR= :reponseR,
+						reponse=:reponse
+					WHERE idr = :idr'
+				);
+				$query->execute([
+				
+					'reponseR' => $Utilisateur->getReponseR(),
+					'reponse' => $Utilisateur->getReponse(),
+					'idr' => $id
+				]);
+				echo $query->rowCount() . " records UPDATED successfully <br>";
+			} catch (PDOException $e) {
+				$e->getMessage();
+			}
+		}
+		function recupererReponse($id){
+			$sql="SELECT * from reponse where idr=$id";
+			$db = config2::getConnexion();
+			try{
+				$query=$db->prepare($sql);
+				$query->execute();
+
+				$user=$query->fetch();
+				return $user;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}
+		}
+
+		function recupererReclamation1($id){
+			$sql="SELECT * from reclamation where id=$id";
+			$db = config2::getConnexion();
+			try{
+				$query=$db->prepare($sql);
+				$query->execute();
+				
+				$user = $query->fetch(PDO::FETCH_OBJ);
+				return $user;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}
+		}
+		
+	}
+
+?>
