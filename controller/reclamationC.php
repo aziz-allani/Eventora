@@ -38,6 +38,19 @@
 			}	
 		}
 
+		function afficherReclamations2(){
+			
+			$sql="SELECT * FROM reclamation ORDER BY id DESC LIMIT 1";
+			$db = config::getConnexion();
+			try{
+				$liste = $db->query($sql);
+				return $liste;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}	
+		}
+
 		function supprimerreclamation($id){
 			$sql="DELETE FROM reclamation WHERE id= :id";
 			$db = config::getConnexion();

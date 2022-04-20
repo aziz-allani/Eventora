@@ -560,7 +560,7 @@
             <div class="form">
               <div id="sendmessage"></div>
               <div id="errormessage"></div>
-              <button><a href="afficherreclamation.php">Retour à la liste</a></button>
+              <button ><a href="afficherfront.php">Afficher la liste de réclamation</a></button>
         <hr>
         
         <div id="error">
@@ -568,10 +568,10 @@
         </div>
         
         <form action="" method="POST">
-            <table border="1" align="center">
+            <table class="table table-striped table-bordered table-hover" border="1" align="center">
 
                 <tr>
-                    <td rowspan='3' colspan='1'>Cordonnés</td>
+                    <td rowspan='4' colspan='1'>Cordonnés</td>
                     <td>
                         <label for="nom">date:
                         </label>

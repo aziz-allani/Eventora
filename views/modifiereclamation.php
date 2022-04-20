@@ -397,10 +397,10 @@
 				
 		?>
 		<form action="" method="POST">
-            <table align="center">
+            <table class="table table-striped table-bordered table-hover" align="center" border="3">
                 <tr>
-                    <td rowspan='4' colspan='1'>
-						Fiche Personnelle
+                    <td rowspan='5' colspan='1'>
+						Cordonnées
 					</td>
                     <td>
                         <label for="id">Id:
@@ -411,13 +411,14 @@
 					</td>
 				</tr>
 				<tr>
+       
 					<td>
 						<label for="date">Date:
 						</label>
 					</td>
-					<td>
-                    <td><input type="date"  value="2018-07-22" name="date" id="date" maxlength="20"></td>
-						<input type="date" name="date" id="nom"   value = "<?php echo $user['date']; ?>">
+					
+                   <td>
+						<input type="date" name="date" id="nom" value="2022-07-22"  value = "<?php echo $user['date']; ?>">
 					</td>
 				</tr>
                 <tr>
@@ -446,7 +447,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan='2' colspan='1'>Information de Connexion</td>
+                    <td rowspan='2' colspan='1'>Info Reclamation</td>
                     <td>
                         <label for="login">Sujet:
                         </label>

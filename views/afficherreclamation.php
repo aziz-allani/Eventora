@@ -380,9 +380,11 @@
          <div class="row">
              <div class="col-md-8 col-sm-12 col-xs-12" >
                    <div >
-                     <div class="panel-heading">
-                               Reclamation Table 
-                      </div> 
+                   <div class="col-md-12">
+              <h1 class="page-header">
+              Reclamation <small>Table</small>
+              </h1>
+            </div>
                            <div class="panel-body">
                                 <div class="table-responsive">
                                             <table class="table table-striped table-bordered table-hover" >
@@ -417,6 +419,8 @@
                                         </td>
 					                   <td>
 						            <a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
+                                    
+
 					                  </td>
 				                        </tr>
 			                            <?PHP
