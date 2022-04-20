@@ -56,11 +56,11 @@
 				$query = $db->prepare(
 					'UPDATE reclamation SET 
 						date = :date, 
-						name = :lastname,
+						name = :name,
 						lastname = :lastname,
 						email = :email,
 						sujet = :sujet,
-						message=:mesaage
+						message=:message
 					WHERE id = :id'
 				);
 				$query->execute([
@@ -93,7 +93,7 @@
 		}
 
 		function recupererReclamation1($id){
-			$sql="SELECT * from Utilisateur where id=$id";
+			$sql="SELECT * from reclamation where id=$id";
 			$db = config::getConnexion();
 			try{
 				$query=$db->prepare($sql);

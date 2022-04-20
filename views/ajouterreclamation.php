@@ -33,7 +33,7 @@
                 $_POST['message']
             );
             $userC->ajouterReclamation($user);
-            header('Location:afficherreclamation.php');
+            
         }
         else
             $error = "Missing information";
@@ -576,14 +576,15 @@
                         <label for="nom">date:
                         </label>
                     </td>
-                    <td><input type="text" name="date" id="date" maxlength="20"></td>
+                    <td><input type="date"  value="2018-07-22" name="date" id="date" maxlength="20"></td>
                 </tr>
                 <tr>
                     <td>
                         <label for="text">name:
                         </label>
                     </td>
-                    <td><input type="text" name="name" id="name" maxlength="20"></td>
+                    <td><input type="text" name="name" id="name" required
+       minlength="4" maxlength="15"></td>
                 </tr>
 
                 <tr>
@@ -591,7 +592,8 @@
                         <label for="text">lastname:
                         </label>
                     </td>
-                    <td><input type="text" name="lastname" id="lastname" maxlength="20"></td>
+                    <td><input type="text" name="lastname" id="lastname" required
+       minlength="4" maxlength="8"></td>
                 </tr>
                 
                 <tr>
@@ -610,7 +612,8 @@
                         </label>
                     </td>
                     <td>
-                        <input type="text" name="sujet" id="sujet" >
+                        <input type="text" name="sujet" id="sujet" required
+       minlength="4"  >
                     </td>
                 </tr>
                 <tr>
@@ -619,7 +622,8 @@
                         </label>
                     </td>
                     <td>
-                        <input type="password" name="message" id="message">
+                        <input type="text" name="message" id="message" required
+       minlength="4" >
                     </td>
                 </tr>
                 

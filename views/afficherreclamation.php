@@ -8,8 +8,8 @@
 
 <?PHP
 	include "../controller/reclamationC.php";
-	$reclamation1C=new reclamationC();
-	$listeUsers=$reclamation1C->afficherReclamations();
+	$utilisateurC=new reclamationC();
+	$listeUsers=$utilisateurC->afficherReclamations();
 
 ?>
 
@@ -377,169 +377,58 @@
                 </div>
                 <!-- /. ROW  -->
 
-                <div class="row">
-                    <div class="col-md-4 col-sm-12 col-xs-12">
-                        <div class="panel panel-default">
-                            <div class="panel-heading">
-                                Tasks Panel
-                            </div>
-                            <div class="panel-body">
-                                <div class="list-group">
-
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">7 minutes ago</span>
-                                        <i class="fa fa-fw fa-comment"></i> Commented on a post
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">16 minutes ago</span>
-                                        <i class="fa fa-fw fa-truck"></i> Order 392 shipped
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">36 minutes ago</span>
-                                        <i class="fa fa-fw fa-globe"></i> Invoice 653 has paid
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">1 hour ago</span>
-                                        <i class="fa fa-fw fa-user"></i> A new user has been added
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">1.23 hour ago</span>
-                                        <i class="fa fa-fw fa-user"></i> A new user has added
-                                    </a>
-                                    <a href="#" class="list-group-item">
-                                        <span class="badge">yesterday</span>
-                                        <i class="fa fa-fw fa-globe"></i> Saved the world
-                                    </a>
-                                </div>
-                                <div class="text-right">
-                                    <a href="#">More Tasks <i class="fa fa-arrow-circle-right"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="col-md-8 col-sm-12 col-xs-12">
-
-                        <div class="panel panel-default">
-                            <div class="panel-heading">
-                                Client Table 
-                            </div> 
-                            <div class="panel-body">
+         <div class="row">
+             <div class="col-md-8 col-sm-12 col-xs-12" >
+                   <div >
+                     <div class="panel-heading">
+                               Reclamation Table 
+                      </div> 
+                           <div class="panel-body">
                                 <div class="table-responsive">
-                                    <table class="table table-striped table-bordered table-hover">
-                                        <thead>
+                                            <table class="table table-striped table-bordered table-hover" >
                                             <tr>
-                                                <th>Client No.</th>
-                                                <th>First Name</th>
-                                                <th>Last Name</th>
-                                                <th>User Name</th>
-                                                <th>Email ID.</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>1</td>
-                                                <td>Maaouia</td>
-                                                <td>Bergaya</td>
-                                                <td>Maaouia</td>
-                                                <td>maaouia.bergaya@esprit.tn</td>
-                                            </tr>
-                                            <tr>
-                                                <td>2</td>
-                                                <td>Teymour</td>
-                                                <td>Sayadi</td>
-                                                <td>Teymour</td>
-                                                <td>teymour.sayadi@esprit.tn</td>
-                                            </tr>
-                                            <tr>
-                                                <td>3</td>
-                                                <td>Aziz</td>
-                                                <td>Allani</td>
-                                                <td>Aziz</td>
-                                                <td>medaziz.allani@esprit.tn</td>
-                                            </tr>
-                                            <tr>
-                                                <td>4</td>
-                                                <td>Haithem</td>
-                                                <td>Attia</td>
-                                                <td>Haithem</td>
-                                                <td>haithem.attia@esprit.tn</td>
-                                            </tr>
-                                            <tr>
-                                                <td>5</td>
-                                                <td>Farouk</td>
-                                                <td>Daadaa</td>
-                                                <td>Farouk</td>
-                                                <td>farouk.daadaa@esprit.tn</td>
-                                            </tr>
-                                            <tr>
-                                                <td>6</td>
-                                                <td>Karim</td>
-                                                <td>Checambou</td>
-                                                <td>Karim</td>
-                                                <td>medkarim.checambou@esprit.tn</td>
-                                            </tr>
+				                            <th>Id</th>
+			                            	<th>date</th>
+				                            <th>name</th>
+				                            <th>lastname</th>
+                                            <th>email</th>
+                                            <th>sujet</th>
+                                            <th>Message</th>
+				                            <th>supprimer</th>
+				                            <th>modifier</th>
+			                               </tr>
 
-                                        </tbody>
-                                    </table>
+			                                <?PHP
+				                             foreach($listeUsers as $user){
+			                                ?>
+				                            <tr>
+					                         <td><?PHP echo $user['id']; ?></td>
+					                          <td><?PHP echo $user['date']; ?></td>
+					                         <td><?PHP echo $user['name']; ?></td>
+					                             <td><?PHP echo $user['lastname']; ?></td>
+					                         <td><?PHP echo $user['email']; ?></td>
+                                                <td><?PHP echo $user['sujet']; ?></td>
+                                            <td><?PHP echo $user['message']; ?></td>
+					                    <td>
+						                   <form method="POST" action="supprimerreclamation.php">
+						                    <input type="submit" name="supprimer" value="supprimer">
+						                    <input type="hidden" value=<?PHP echo $user['id']; ?> name="id">
+						                    </form>
+                                        </td>
+					                   <td>
+						            <a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
+					                  </td>
+				                        </tr>
+			                            <?PHP
+                                             }
+			                             ?>
+                                            </table>
                                 </div>
                             </div>
-
-
-
-
-
-                            <div class="col-md-8 col-sm-12 col-xs-12">
-
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">
-                                        Client Table 
-                                    </div> 
-                                    <div class="panel-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-striped table-bordered table-hover">
-                                            <tr>
-				<th>Id</th>
-				<th>date</th>
-				<th>name</th>
-				<th>lastname</th>
-                <th>email</th>
-                <th>sujet</th>
-                <th>Message</th>
-				<th>supprimer</th>
-				<th>modifier</th>
-			</tr>
-
-			<?PHP
-				foreach($listeUsers as $user){
-			?>
-				<tr>
-					<td><?PHP echo $user['id']; ?></td>
-					<td><?PHP echo $user['date']; ?></td>
-					<td><?PHP echo $user['name']; ?></td>
-					<td><?PHP echo $user['lastname']; ?></td>
-					<td><?PHP echo $user['email']; ?></td>
-                    <td><?PHP echo $user['sujet']; ?></td>
-                    <td><?PHP echo $user['message']; ?></td>
-					<td>
-						<form method="POST" action="supprimerreclamation.php">
-						<input type="submit" name="supprimer" value="supprimer">
-						<input type="hidden" value=<?PHP echo $user['id']; ?> name="id">
-						</form>
-					</td>
-					<td>
-						<a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
-					</td>
-				</tr>
-			<?PHP
-				}
-			?>
-                                            </table>
-                                        </div>
-                                    </div>
                         </div>
 
                     </div>
+                </div>
                 </div>
                 <!-- /. ROW  -->
 				

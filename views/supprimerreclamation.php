@@ -1,10 +1,10 @@
 <?PHP
 	include "../controller/reclamationC.php";
 
-	$recC=new reclamationC();
+	$utilisateurC=new reclamationC();
 	
 	if (isset($_POST["id"])){
-		$recC->supprimerreclamation($_POST["id"]);
+		$utilisateurC->supprimerreclamation($_POST["id"]);
 		header('Location:afficherreclamation.php');
 	}
 
