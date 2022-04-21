@@ -74,7 +74,7 @@ class AdherentC{
                     lastName = :lastName,
                     email = :email,
                     password = :password
-                WHERE id = :id'
+                WHERE userID = :id'
             );
             $query->execute([
                 'firstName' => $Adherent->getFirstName(),
