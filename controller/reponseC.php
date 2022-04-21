@@ -35,6 +35,19 @@
 			}	
 		}
 
+        function afficherReponse2(){
+			
+			$sql="SELECT * FROM reponse ";
+			$db = config2::getConnexion();
+			try{
+				$liste = $db->query($sql);
+				return $liste;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}	
+		}
+
 	
 
 		function supprimerReponse($id){

@@ -380,7 +380,7 @@
           </div>
           <!-- /. ROW  -->
           <button ><a href="afficherreclamation.php">Retour</a></button>
-          <button ><a href="afficherreponse.php">Afficher les reponses</a></button>
+          <button ><a href="afficherreponseB.php">Afficher les reponses</a></button>
         <hr>
         
         <div id="error">
