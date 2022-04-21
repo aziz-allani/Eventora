@@ -1,0 +1,17 @@
+<?php 
+
+
+
+include "EventCore.php";
+
+echo "hi" ;
+$eventC = new EventCore();
+
+$target_dir = "../images/".basename($_FILES["image"]["name"]);
+move_uploaded_file($_FILES["image"]["tmp_name"], $target_dir);
+
+$eventC->addEvent($_POST['titre'],$_POST['description'],$_POST['date'],$_POST['lieu'],$_FILES['image']['name']);
+
+echo "<script>window.location.href='../back/addevent.php'; alert('Ajout avec succes !');</script>";
+
+?>
