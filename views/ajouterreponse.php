@@ -393,7 +393,7 @@
                 <tr>
                     <td rowspan='2' colspan='1'>Cordonnés</td>
                     <td>
-                        <label for="nom">Reglement:
+                        <label for="nom">Etat:
                         </label>
                     </td>
                     <td><input type="string"   name="reponseR" id="reponseR" ></td>
