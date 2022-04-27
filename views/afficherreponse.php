@@ -10,7 +10,7 @@
 	include "../controller/reclamationC.php";
     include "../controller/reponseC.php";
 	$utilisateurC=new reponseC();
-	$listeUsers=$utilisateurC->afficherReponse();
+	$listeUsers=$utilisateurC->afficherReponseF();
 
 ?>
 
@@ -124,7 +124,8 @@
   <!--==========================
     Intro Section
   ============================-->
-  <button><a href="afficherfront.php">Retour à la liste</a></button>
+  <hr>
+  <button class="btn" style="margin-left:50px"><a href="afficherfront.php">Retour à la liste</a></button>
         <hr>
         
         <section id="Report" class="wow fadeInUp">
@@ -141,6 +142,7 @@
 <table class="table table-striped table-bordered table-hover" >
                                             <tr>
 				                            <th>Id</th>
+                                    <th>Mail </th>
                                             <th>reglement</th>
                                             <th>reponse</th>
                                             
@@ -151,7 +153,7 @@
 			                                ?>
 				                            <tr>
 					                         <td><?PHP echo $user['idr']; ?></td>
-					                         
+					                         <td><?PHP echo $user['mail']; ?></td>
                                                 <td><?PHP echo $user['reponseR']; ?></td>
                                             <td><?PHP echo $user['reponse']; ?></td>
 					                   
@@ -161,6 +163,11 @@
                                              }
 			                             ?>
                                             </table>
+                                            <hr>
+                                            <hr>
+                  <button class="btn"  style="margin-left:370px" ><a href="mailling.php">SendMail to admin to recheck your report</a></button>
+                                            <hr>
+                                            <hr>
 </div>
 
   <!--==========================

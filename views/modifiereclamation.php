@@ -384,7 +384,7 @@
             </div>
           </div>
           <!-- /. ROW  -->
-          <button><a href="afficherreclamation.php">Retour à la liste</a></button>
+          <button class="btn btn-warning"><a href="afficherreclamation.php">Retour à la liste</a></button>
         <hr>
         
         <div id="error">

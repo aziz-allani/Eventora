@@ -8,6 +8,12 @@
 
 <?PHP
 	include "../controller/reclamationC.php";
+
+ 
+
+
+
+
 	$utilisateurC=new reclamationC();
 	$listeUsers=$utilisateurC->afficherReclamations2();
     $error="";
@@ -130,7 +136,10 @@
   <!--==========================
     Intro Section
   ============================-->
-  <button><a href="ajouterreclamation.php">Retour</a></button>
+  <hr>
+  <button class="btn" style="margin-left:20px" ><a href="ajouterreclamation.php">Retour</a></button>
+  
+  
   
         <hr>
         
@@ -154,9 +163,8 @@
                                             <th>email</th>
                                             <th>sujet</th>
                                             <th>Message</th>
-				                            
-				                            <th>modifier</th>
-                                            <th>afficher reponse</th>
+				                           
+                                            
 
 			                               </tr>
 
@@ -172,21 +180,17 @@
                                                 <td><?PHP echo $user['sujet']; ?></td>
                                             <td><?PHP echo $user['message']; ?></td>
 					                   
-					                   <td>
-						            <a href="modifierfront.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
-                                    
-
-					                  </td>
-                                      <td>
-						            <a href="afficherreponse.php?id=">  reponse </a>
-                                    
-
-					                  </td>
+					               
+                   
 				                        </tr>
 			                            <?PHP
                                              }
 			                             ?>
                                             </table>
+                                            <hr>
+                                            <hr>
+                        <button class="btn " style="margin-left:470px"><a href="afficherreponse.php">afficher les réponses</a></button>
+<hr>
 </div>
 
 

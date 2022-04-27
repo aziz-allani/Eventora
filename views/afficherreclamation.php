@@ -9,6 +9,10 @@
 <?PHP
 	include "../controller/reclamationC.php";
     include "../controller/reponseC.php";
+
+
+
+
 	$utilisateurC=new reclamationC();
 	$listeUsers=$utilisateurC->afficherReclamations();
 
@@ -385,6 +389,13 @@
               <h1 class="page-header">
               Reclamation <small>Table</small>
               </h1>
+              
+              <button class="btn btn-warning"><a href="afficherfront.php">Front page</a></button>
+              <button class="btn btn-warning"><a href="PDF1.php">Telecharger en PDF</a></button>
+
+             <hr>
+             
+             
             </div>
                            <div class="panel-body">
                                 <div class="table-responsive">
@@ -422,14 +433,15 @@
 					                   <td>
 						            <a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
 					                  </td>
-                                      <td><a href="ajouterreponse.php?idr="> Reply </a></td>
+                                      <td><a href="ajouterreponse.php?idr="<?PHP echo $user['id']; ?>> Reply  </a></td>
 				                        </tr>
 			                            <?PHP
                                              }
 			                             ?>
                                             </table>
                                     <hr>
-                                            <button><a href="afficherfront.php">Front page</a></button>
+                                            
+  
         
                                 </div>
                             </div>

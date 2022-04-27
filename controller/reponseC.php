@@ -5,8 +5,8 @@
 	class reponseC {
 		
 		function ajouterReponse($Utilisateur){
-			$sql="INSERT INTO reponse ( reponseR,reponse) 
-			VALUES ( :reponseR, :reponse)";
+			$sql="INSERT INTO reponse ( reponseR,reponse,mail) 
+			VALUES ( :reponseR, :reponse , :mail)";
 			$db = config2::getConnexion();
 			try{
 				$query = $db->prepare($sql);
@@ -14,7 +14,8 @@
 				$query->execute([
 					
 					'reponseR' => $Utilisateur->getReponseR(),
-					'reponse' => $Utilisateur->getReponse()
+					'reponse' => $Utilisateur->getReponse(),
+					'mail' => $Utilisateur->getMail(),
 				]);			
 			}
 			catch (Exception $e){
@@ -22,9 +23,9 @@
 			}			
 		}
 		
-		function afficherReponse(){
-			
-			$sql="SELECT * FROM reponse ORDER BY idr DESC LIMIT 1";
+		function afficherReponseF(){
+			//SELECT id_client, nom, prenom, ville FROM ville INNER JOIN email ON ville.id_client = email.id_client
+			$sql="SELECT * FROM reponse INNER JOIN reclamation ON reponse.mail=reclamation.email";
 			$db = config2::getConnexion();
 			try{
 				$liste = $db->query($sql);
@@ -35,7 +36,7 @@
 			}	
 		}
 
-        function afficherReponse2(){
+        function afficherReponseB(){
 			
 			$sql="SELECT * FROM reponse ";
 			$db = config2::getConnexion();
@@ -47,6 +48,10 @@
 				die('Erreur: '.$e->getMessage());
 			}	
 		}
+
+		
+
+		
 
 	
 

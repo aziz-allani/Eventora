@@ -5,15 +5,18 @@
 		private ?int $idr = null;
 		private ?string  $reponseR=null;
         private ?string  $reponse=null;
+		private ?string  $mail=null;
+        
 
 
 
 
 		
-		function __construct( string  $reponseR,string $reponse){
-			
+		function __construct(string $mail, string  $reponseR,string $reponse){
+			$this->mail=$mail;
             $this->reponseR=$reponseR;
 			$this->reponse=$reponse;
+			
 		
 		}
 		
@@ -26,6 +29,10 @@
 		}
         function getReponse(){
 			return $this-> reponse;
+		}
+
+		function getMail(){
+			return $this-> mail;
 		}
 		
 		function setId(string $idr): void{
@@ -40,6 +47,11 @@
     function setReponse( string $reponse):void
     {
         $this-> reponse = $reponse;
+    }
+
+	function setMail( string $mail):void
+    {
+        $this-> mail = $mail;
     }
 	
 		

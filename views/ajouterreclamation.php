@@ -560,7 +560,8 @@
             <div class="form">
               <div id="sendmessage"></div>
               <div id="errormessage"></div>
-              <button ><a href="afficherfront.php">Afficher la liste de réclamation</a></button>
+              <button class="btn" ><a href="afficherfront.php">Afficher la liste de réclamation</a></button>
+             
         <hr>
         
         <div id="error">

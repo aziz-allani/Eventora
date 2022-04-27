@@ -9,17 +9,17 @@
     // create an instance of the controller
     $userC = new reponseC();
     if (
-       
+      isset($_POST["mail"]) && 
         isset($_POST["reponseR"]) && 
         isset($_POST["reponse"])
     ) {
         if (
-            
+          !empty($_POST["mail"]) &&
             !empty($_POST["reponseR"]) &&
             !empty($_POST["reponse"])
         ) {
             $user = new reponse(
-               
+              $_POST['mail'],
                 $_POST['reponseR'],
                 $_POST['reponse']
             );
@@ -379,8 +379,8 @@
             </div>
           </div>
           <!-- /. ROW  -->
-          <button ><a href="afficherreclamation.php">Retour</a></button>
-          <button ><a href="afficherreponseB.php">Afficher les reponses</a></button>
+          <button class="btn btn-warning"><a href="afficherreclamation.php">Retour</a></button>
+          <button class="btn btn-warning"><a href="afficherreponseB.php">Afficher les reponses</a></button>
         <hr>
         
         <div id="error">
@@ -391,12 +391,20 @@
             <table class="table table-striped table-bordered table-hover" border="1" align="center">
 
                 <tr>
-                    <td rowspan='2' colspan='1'>Cordonnés</td>
+                    <td rowspan='3' colspan='1'>Cordonnés</td>
                     <td>
-                        <label for="nom">Etat:
+                        <label for="nom">Client Mail:
                         </label>
                     </td>
-                    <td><input type="string"   name="reponseR" id="reponseR" ></td>
+                    <td><input type="string"   name="mail" id="mail" ></td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="text">Reponse
+                        </label>
+                    </td>
+                    <td><input type="text" name="reponseR" id="reponseR" required
+       minlength="4" ></td>
                 </tr>
                 <tr>
                     <td>

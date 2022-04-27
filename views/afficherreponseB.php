@@ -3,7 +3,7 @@
 	include "../controller/reclamationC.php";
     include "../controller/reponseC.php";
 	$utilisateurC=new reponseC();
-	$listeUsers=$utilisateurC->afficherReponse2();
+	$listeUsers=$utilisateurC->afficherReponseF();
 
 ?>
 
@@ -357,6 +357,7 @@
         <table class="table table-striped table-bordered table-hover" >
                                             <tr>
 				                            <th>Id</th>
+                                    <th>User Mail</th>
                                             <th>reglement</th>
                                             <th>reponse</th>
                                             <th>supprimer</th>
@@ -368,7 +369,7 @@
 			                                ?>
 				                        <tr>
 					                         <td><?PHP echo $user['idr']; ?></td>
-					                         
+					                         <td><?PHP echo $user['mail']; ?></td>
                                                 <td><?PHP echo $user['reponseR']; ?></td>
                                                 <td><?PHP echo $user['reponse']; ?></td>
 					                            <td>
