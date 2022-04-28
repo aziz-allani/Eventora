@@ -12,20 +12,42 @@ include ('header.php');
 
 session_start();
 
-include_once '../controller/adherentC.php';
+include '../controller/adherentC.php';
+include_once '../model/adherent.php';
+
+
 
 $message=" ";
-$userC = new adherentC();
+$userC = new AdherentC();
 
 if (isset($_POST["email"]) && isset($_POST["password"])) {
     if (!empty($_POST["email"])&& !empty($_POST["password"])){
+         
         $message=$userC->connexionUser ($_POST["email"],$_POST["password"]);
-        
+        $email = $_SESSION['email'];
+        $mail=$_POST['email'];
+       // $status=$_SESSION['status'];
        /* $_SESSION['nom'] = $_POST['firstName'] ;
 		$_SESSION['id'] = $_POST['userID'] ;
         $_SESSION['e']=$_POST['email'];
 		$_SESSION['prenom']=$_POST['lastName'] ;*/
-			
+        
+       $userC->verif_ban($email);
+       /*  if($verif==true&& $email==true){
+            header('Location: login.php'); 
+        }
+        if(!$verif){
+            header('Location: login.php');
+        }*/
+        				
+        
+            
+        if($_SESSION['status']=='Banned'){
+            header('Location: login.php');
+       }
+		if($email == false){
+            header('Location: login.php');
+          }	
     
         // on stocke dans le tableau une colonne ayant comme nom avec l'email à l'intérieur
         if ($message !='pseudo ou le mot de passe est incorrect'){
@@ -71,7 +93,7 @@ if (isset($_POST["email"]) && isset($_POST["password"])) {
                             <input type="password" required name="password" id="password" class="form-control" placeholder="password*">
                         </div>
                     </div>
-                   
+                    <div class="link forget-pass text-left"><a href="forgot_pass.php">Forgot password?</a></div>
                     <div class="submit-btn text-center my-5">
                       <button  type="submit" name="submit" >Login</button>  
                     </div>

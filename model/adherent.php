@@ -4,9 +4,9 @@
 		private  ?string $firstName=null ;
 		private ?string $lastName=null ;
 		private  ?string $email=null ;
-		
 		private ?string $password=null ;
-	
+		private ?int $code=null;
+		private ?string $status=null;
 
 	/*	function __construct(string $firstName, string $lastName, string $email,  string $password ,string $registerDate,string $profileImage){
 			
@@ -29,6 +29,8 @@
 			
 		}
 
+	
+
 		
 		function getUserID(): int{
 			return $this->userID;
@@ -46,7 +48,14 @@
 		function getPassword(): string{
 			return $this->password;
 		}
-	
+
+		function getCode(): int{
+			return $this->code;
+		}
+		
+		function getStatus(): string{
+			return $this->status;
+		}
 
 		function setFirstName(string $firstName): void{
 			$this->firstName=$firstName;
@@ -59,6 +68,12 @@
 			$this->email=$email;
 		}
 		
+		function setCode(int $code): void{
+			$this->code=$code;
+		}
+		function setStatus(string $status): void{
+			$this->status=$status;
+		}
 
 	}
 ?>

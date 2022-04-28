@@ -135,11 +135,12 @@ class AdherentC{
 				else
 				{
 					$x=$query->fetch();
-					$message=$x['nom'];
+					$message=$x['email'];
 					$_SESSION['nom'] = $result->firstName ;
 					$_SESSION['id'] = $result->userID ;
 					$_SESSION['prenom']=$result->lastName ;
 					$_SESSION['email']=$result->email ;
+                    $_SESSION['status']=$result->status ;
 					echo "$message";
 
 				}
@@ -153,7 +154,166 @@ class AdherentC{
 
 			return $message;
 		}
-} 
 
+        function send_code($email){
+            $db = config::getConnexion();
+			
+            $code = rand(999999, 111111);
+            $_SESSION["code"]=$code;
+            $sql = "UPDATE user SET code = $code WHERE email = '$email'";
+            try{
+                $query=$db->prepare($sql);
+                $query->execute();
+    
+            }
+            catch (Exception $e){
+                die('Erreur: '.$e->getMessage());
+            }
+            $subject = "Password Reset Code";
+                $message = "Your password reset code is $code";
+                $sender = "From: brmaaouia@gmail.com";
+                if(mail($email, $subject, $message, $sender)){
+                    $info = "We've sent a passwrod reset otp to your email - $email";
+                    $_SESSION['info'] = $info;
+                    $_SESSION['email'] = $email;
+                    $_SESSION['code'] = $code;
+                   header('location: forgot_pass.php');
+                }
+    } 
+
+    function verify_code($code){
+        $db = config::getConnexion();
+        
+        
+        $sql = "SELECT * FROM user  WHERE code = $code  ";
+        try{
+            $query=$db->prepare($sql);
+            $query->execute();
+            $result=$query->fetch();
+            //$result=$db->query("SELECT * FROM adherent");hédhy résumé l 3 lignes li kbal
+            //return $result;
+            
+            if($result==true){
+                
+            header('location: new_pass.php');
+            }
+              
+        }
+        catch (Exception $e){
+            die('Erreur: '.$e->getMessage());
+            header('location: login.php');
+        }
+        
+        //$_SESSION['email'] = $email;
+    
+}
+
+function change_pass($password,$email)
+{
+    $db = config::getConnexion();
+    $sql = "UPDATE user SET password = '$password' WHERE email = '$email'";
+    try {
+        $query=$db->prepare($sql);
+        $query->execute();
+        $count=$query->rowCount();
+       
+            
+        if($count>0)
+        {
+        
+            $result = $query->fetch(PDO::FETCH_OBJ);
+            $x=$query->fetchAll();
+            //$message=$x['email'];
+            
+            $_SESSION['email']=$result['email'] ;
+            //echo "$message";
+
+        }
+        echo $query->rowCount() . " records UPDATED successfully <br>";
+    } catch (PDOException $e) {
+        die('Erreur: '.$e->getMessage());
+    }
+  
+  
+}
+
+function ban($id)
+{
+    $db = config::getConnexion();
+			
+    
+    $sql = "UPDATE user SET status = 'Banned' WHERE userID = '$id'";
+    try{
+        $query=$db->prepare($sql);
+        $query->execute();
+
+    }
+    catch (Exception $e){
+        die('Erreur: '.$e->getMessage());
+    }
+}
+
+public function verif_ban($email)
+{
+    $db = config::getConnexion();
+			
+    
+    
+    try{
+        $sql = "SELECT status FROM user WHERE email = '$email'";
+        $query=$db->prepare($sql);
+        $query->execute();
+        
+        $count = $query->rowCount();
+        
+        if ($count > 0)      
+        { 
+           // $status = $result;
+           $result=$query->fetch(PDO::FETCH_ASSOC);
+            $_SESSION['status']=$result['status'] ;
+            
+        }
+           /* if($result->status =='Banned'){
+                header('Location: login.php');
+            }*/
+            //$result=$db->query("SELECT * FROM adherent");hédhy résumé l 3 lignes li kbal
+           // return $result; 
+            
+    }
+    catch (Exception $e){
+        die('Erreur: '.$e->getMessage());
+    }
+    
+}
+
+
+
+public function search($v) {
+    try {
+        $db = config::getConnexion();
+        $query = $db->prepare(
+            
+            $query ="SELECT * FROM user where firstName like '%$v%' order by firstName ASC"
+        );
+        $query->execute([
+            'firstName' => $v
+
+        ]);				
+        echo $query->rowCount() . " résultats trouvés <br>";
+        return $query->fetchAll();
+
+    } catch (PDOException $e) {
+        $e->getMessage();
+    }
+}
+
+}
+
+
+
+        
+
+  
 
 ?>
+

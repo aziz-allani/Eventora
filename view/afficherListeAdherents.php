@@ -406,7 +406,7 @@ $liste =$adC->afficher();
                                     </a>
                                 </div>
                                 <div class="text-right">
-                                    <a href="#">More Tasks <i class="fa fa-arrow-circle-right"></i></a>
+                                    <a href="index.php">Go To Front<i class="fa fa-arrow-circle-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -417,10 +417,20 @@ $liste =$adC->afficher();
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 Client Table 
-                            </div> 
+                            </div>
+                           
                             <div class="panel-body">
-                                
-                                
+                            
+                              
+                            
+
+                            <br>       <input class="search_input"   name="fk" placeholder="Search..">
+                <button class="btn btn-warning" type="submit" name="search">Search</button>
+                <br>
+
+             
+
+
                                 <div class="table-responsive">
                                     <table class="table table-striped table-bordered table-hover">
                                         <thead>
@@ -435,6 +445,63 @@ $liste =$adC->afficher();
                                         </thead>
                                         <tbody>
                                         <?php
+                                        if (!isset($_POST['fk']) && !isset($_POST['search'])) { 
+                                            $liste =$adC->afficher();foreach ($liste as  $ad){
+                                                ?>
+                                                                                    <tr>
+                                                                                    
+                                                         <td>   <?php echo $ad['firstName'];?></td>
+                                                        <td><?php echo $ad['lastName'];?></td>
+                                                        <td><?php echo $ad['email'];?></td>
+                                                        
+                                                        
+                                                <td>
+                                                    <a href="supprimerAdherent.php?userID=<?php echo $ad['userID'];?>">Supprimer</a>
+                                                </td>
+                                        
+                                                <td>
+                                                    <form method="POST" action="detailsAdherent.php">
+                                        
+                                                    <input type="submit" value ="Voir Details">
+                                                    <input type="hidden" name="userID" value="<?php echo $ad ['userID'];?>">
+                                                    </form>
+                                        
+                                                </td>
+                                        
+                                        
+                                                <td>
+                                                    <form method="POST" action="Ban.php">
+                                                    <?php
+                                                    if($ad['status']=='Banned'){
+                                                        
+                                                    ?>
+                                                    <input type="submit" name="sumbit" value="UnBan">
+                                                    <input type="hidden" name="userID" value="<?php echo $ad ['userID'];?>">
+                                        
+                                                    <?php
+                                                    }else{
+                                                    ?>
+                                                    <input type="submit" name="sumbit" value="Ban">
+                                                    <input type="hidden" name="userID" value="<?php echo $ad ['userID'];?>">
+                                                    <?php }?>
+                                                    </form>
+                                        
+                                                    
+                                        
+                                                </td>
+                                                                                    </tr>
+                                                                                   
+                                        
+                                                                                </tbody>
+            
+          <?php  }}
+             if (isset($_POST['search'])){
+     
+      $liste = $adC->search($_POST['fk']);
+
+    if ($liste !== false)
+
+    {
             foreach ($liste as  $ad){
         ?>
                                             <tr>
@@ -456,12 +523,33 @@ $liste =$adC->afficher();
             </form>
 
         </td>
+
+
+        <td>
+            <form method="POST" action="Ban.php">
+            <?php
+            if($ad['status']=='Banned'){
+                
+            ?>
+            <<label > Banned </label>
+>
+            <?php
+            }else{
+            ?>
+            <input type="submit" name="sumbit" value="Ban">
+            <input type="hidden" name="userID" value="<?php echo $ad ['userID'];?>">
+            <?php }?>
+            </form>
+
+            
+
+        </td>
                                             </tr>
                                            
 
                                         </tbody>
-                                        <?php
-            }
+                                         <?php }}
+                                         }
         ?>
                                     </table>
                                 </div>

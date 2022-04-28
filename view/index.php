@@ -62,20 +62,27 @@ $liste =$adC->afficher(); ?>
 
 
         <?php
-	if(isset($_SESSION)) {			
+	if(isset($_SESSION['nom'])) {			
 		include_once ("../config.php");					
-		
+    if($_SESSION['status']=='Banned'){
+      
+      header('Location: login.php');
+      
+ }
+ else {
 	?>
 				
 		Welcome <?php echo $_SESSION['nom']   ?> ! 
    
-		<a href="modifierAdherent.php?userID=<?php echo 27?>">Modifier</a>
+		<a href="modifierAdherent.php?userID=<?php echo $_SESSION['id']  ?>">Modifier</a>
     <a href='logout.php'>Logout</a>
     <br/>
 
 	<?php	
-            
-	} else { ?>
+ }
+      session_destroy();      
+	} 
+  else { ?>
 		<a href="login.php" class="Login">Login</a>
         <a href="ajouterAdherent.php" class="Create_Account">Create An Account</a>
 	<?php

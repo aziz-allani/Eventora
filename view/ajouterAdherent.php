@@ -1,7 +1,7 @@
 <?php
     // header.php
    // include ('header.php');
-
+   session_start();
         //include '../model/adherent.php';
         include '../controller/adherentC.php' ; 
 
@@ -94,8 +94,8 @@ if(
 //variable pour verifier si le formulaire est rempli
 if($s==1){
 $adherentC->addUser($adherent);
-//$userC->afficher($user);
-header('Location:afficherListeAdherents.php');
+
+header('Location:index.php');
 }
 ?>  
 
