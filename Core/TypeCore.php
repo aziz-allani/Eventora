@@ -6,6 +6,11 @@ class TypeCore {
     {
         $sql="SELECT * FROM typeevent";
         $db = config::getConnexion();
+        $all_categories = mysqli_query($db,$sql);
+   
+        // The following code checks if the submit button is clicked 
+        // and inserts the data in the database accordingly
+        if(isset($_POST['submit']))
         try{
             $liste=$db->query($sql);
             return $liste->fetchAll(PDO::FETCH_OBJ);

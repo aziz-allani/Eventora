@@ -263,10 +263,16 @@
                     <li>
                     <a href="addevent.php" class="active-menu"><i class="fa fa-edit"></i> Event </a>
                     </li>
+                    <li>
                     <a href="addtype.php"><i class="fa fa-edit"></i> Type </a>
                     </li>
+                    <li>
                     <a href="addblog.php" ><i class="fa fa-edit"></i> Blog </a>
                     </li>
+                    <li>
+                    <a href="addrating.php"><i class="fa fa-edit"></i> note </a>
+                    </li>
+
 
 
 
@@ -347,6 +353,8 @@ $liste=$eve->afficherevent();
           <th>Date</th>
           <th>Lieu</th>
           <th>Image</th>
+          <th>type</th>
+          <th>contenu</th>
         
           <th colspan="2">Action</th>
         
@@ -363,6 +371,8 @@ $liste=$eve->afficherevent();
                               <td><?php echo $event['date']; ?></td>
                               <td><?php echo $event['lieu']; ?></td>
                               <td><?php echo $event['image']; ?></td>
+                              <td><?php echo $event['type']; ?></td>
+                             <td><?php echo $event['contenu']; ?></td>
                            
                     
                                 <td>

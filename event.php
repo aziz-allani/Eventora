@@ -2,6 +2,7 @@
 <?php 
     include "DB/Config.php";
     include "Core/EventCore.php";
+    include "Core/TypeCore.php";
 
     $eventC = new EventCore();
 
@@ -28,7 +29,7 @@
                 <a href="<?="images/".$event->image?>" class="portfolio-popup">
                     <img src="<?="images/".$event->image?>" alt="">
                     <div class="portfolio-overlay">
-                    <div class="portfolio-info"><h2 class="wow fadeInUp"><?=$event->titre?> <br> <?=$event->description?> <br> <?=$event->date?> </h2></div>
+                    <div class="portfolio-info"><h2 class="wow fadeInUp"><?=$event->titre?> <br> <?=$event->description?> <br> <?=$event->date?></h2></div>
                     </div>
                 </a>
                 </div>

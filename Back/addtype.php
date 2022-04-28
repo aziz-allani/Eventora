@@ -261,10 +261,18 @@
                         <a href="form.php"><i class="fa fa-edit"></i> Forms </a>
                     </li>
                     <li>
-                    <a href="addevent.php" class="active-menu"><i class="fa fa-edit"></i> Event </a>
+                    <a href="addevent.php"><i class="fa fa-edit"></i> Event </a>
                     </li>
-                    <a href="addtype.php" class="active-menu"><i class="fa fa-edit"></i> type </a>
+                    <li>
+                    <a href="addtype.php" class="active-menu"><i class="fa fa-edit"></i> Type </a>
                     </li>
+                    <li>
+                    <a href="addblog.php" ><i class="fa fa-edit"></i> Blog </a>
+                    </li>
+                    <li>
+                    <a href="addrating.php"><i class="fa fa-edit"></i> note </a>
+                    </li>
+
 
 
                    
@@ -292,8 +300,8 @@
 <form action="../Core/addtype.php" method="post" enctype="multipart/form-data">
     <table border="1">
         <tr>
-            <td>Type event : </td>
-            <td><input type="text" name="type"required minlength="4" >
+        <td>type : </td>
+            <td><input type="text" name="type" required minlength="4"></td>
         </tr>
 
         <tr>

@@ -42,7 +42,7 @@ class EventCore {
 
     function afficherevent(){
 			
-        $sql="SELECT * FROM event";
+        $sql="SELECT * FROM event,typeevent where event.id=typeevent.id";
         $db = config::getConnexion();
         try{
             $liste = $db->query($sql);
@@ -100,7 +100,6 @@ function modifierevent($event, $id){
         $e->getMessage();
     }
 }
-
 
 }
 

@@ -256,17 +256,25 @@
 					<li>
                         <a href="chart.php"><i class="fa fa-bar-chart-o"></i> Charts</a>
                     </li>
-                  
+
                     <li>
                         <a href="form.php"><i class="fa fa-edit"></i> Forms </a>
                     </li>
                     <li>
                     <a href="addevent.php"><i class="fa fa-edit"></i> Event </a>
                     </li>
+                    <li>
                     <a href="addtype.php"><i class="fa fa-edit"></i> Type </a>
-                    </li>
+                    
+                                      </li>
+                                      <li>
                     <a href="addblog.php" class="active-menu"><i class="fa fa-edit"></i> Blog </a>
                     </li>
+                    <li>
+                    <a href="addrating.php"><i class="fa fa-edit"></i> note </a>
+                    </li>
+
+
 
 
 
@@ -349,6 +357,7 @@ $liste=$blo->afficherblog();
           <th>Date</th>
           <th>Lieu</th>
           <th>Image</th>
+          <th>Note</th>
         
           <th colspan="2">Action</th>
         
@@ -365,6 +374,7 @@ $liste=$blo->afficherblog();
                               <td><?php echo $blo['date']; ?></td>
                               <td><?php echo $blo['lieu']; ?></td>
                               <td><?php echo $blo['image']; ?></td>
+                              <td><?php echo $blo['note']; ?></td>
                            
                     
                                 <td>

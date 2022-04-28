@@ -260,6 +260,11 @@
                     </li>
                     <a href="addblog.php" class="active-menu"><i class="fa fa-edit"></i> Blog </a>
                     </li>
+                    <li>
+                    <a href="addrating.php"><i class="fa fa-edit"></i> note </a>
+                    </li>
+
+
 
 
 

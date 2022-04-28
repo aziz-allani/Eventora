@@ -42,7 +42,7 @@ class BlogCore {
 
     function afficherblog(){
 			
-        $sql="SELECT * FROM blog";
+        $sql="SELECT * FROM blog,rating where rating.id=blog.id";
         $db = config::getConnexion();
         try{
             $liste = $db->query($sql);
