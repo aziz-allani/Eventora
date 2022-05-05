@@ -13,7 +13,7 @@ if (isset($_POST["change-password"])
         $adC->change_pass($_POST['password'],$_SESSION['email']);
        
         //header('refresh:5;url=index.php');
-        header('Location:new_pass.php');
+        header('Location:login.php');
     }
     
 

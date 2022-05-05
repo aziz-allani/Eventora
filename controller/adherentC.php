@@ -253,6 +253,22 @@ function ban($id)
     }
 }
 
+function unban($id)
+{
+    $db = config::getConnexion();
+			
+    
+    $sql = "UPDATE user SET status = ' ' WHERE userID = '$id'";
+    try{
+        $query=$db->prepare($sql);
+        $query->execute();
+
+    }
+    catch (Exception $e){
+        die('Erreur: '.$e->getMessage());
+    }
+}
+
 public function verif_ban($email)
 {
     $db = config::getConnexion();
@@ -288,12 +304,12 @@ public function verif_ban($email)
 
 
 
-public function search($v) {
+public function search_4($v) {
     try {
         $db = config::getConnexion();
         $query = $db->prepare(
             
-            $query ="SELECT * FROM user where firstName like '%$v%' order by firstName ASC"
+            $query ="SELECT * FROM user where firstName like '%$v%' order by firstName "
         );
         $query->execute([
             'firstName' => $v
@@ -306,6 +322,57 @@ public function search($v) {
         $e->getMessage();
     }
 }
+
+public function search($search_value)
+	{
+		$sql=" SELECT * FROM user where firstName like '%$search_value%' order by firstName ASC";
+
+		//global $db;
+		$db =Config::getConnexion();
+
+		try{
+			$result=$db->query($sql);
+
+			return $result;
+
+		}
+		catch (Exception $e){
+			die('Erreur: '.$e->getMessage());
+		}
+	}
+
+
+    function tri($tri) {
+		try {
+			$db = config::getConnexion();
+			$query = $db->prepare(
+				'SELECT * FROM user'
+			);
+			if (isset($tri))
+			{if ($tri=="a")
+			{$query = $db->prepare(
+				'SELECT * FROM user ORDER BY firstName ASC'
+			);}
+
+				if ($tri=="b")
+				{$query = $db->prepare(
+					'SELECT * FROM user ORDER BY lastName ASC '
+				);}
+			  
+				if ($tri=="c")
+				{$query = $db->prepare(
+					'SELECT * FROM user ORDER BY email ASC '
+				);}
+				
+			}
+
+			$query->execute();
+			return $query->fetchAll();
+		} catch (PDOException $e) {
+			$e->getMessage();
+		}
+
+	}
 
 }
 

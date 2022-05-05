@@ -5,7 +5,16 @@ $adherentC=new adherentC();
 ?>
    <?php 
 //variable pour verifier si le formulaire est rempli
-if(isset($_POST['check-email'])){
+if(isset($_POST['check-email'])){/*
+    $db = config::getConnexion();
+    $sql='SELECT email from user';
+    $query=$db->prepare($sql);
+				$query->execute();
+				
+				$result = $query->fetch(PDO::FETCH_OBJ);
+                $_SESSION['email']=$result->email ;*/
+                $_SESSION['email']=$_POST['email'];
+
 $adherentC->send_code($_SESSION['email']);
 header('location: verify_code.php');
  

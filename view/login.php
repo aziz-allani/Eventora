@@ -20,19 +20,25 @@ include_once '../model/adherent.php';
 $message=" ";
 $userC = new AdherentC();
 
+
+
 if (isset($_POST["email"]) && isset($_POST["password"])) {
     if (!empty($_POST["email"])&& !empty($_POST["password"])){
-         
+        $_SESSION['email']=$_POST['email'];
         $message=$userC->connexionUser ($_POST["email"],$_POST["password"]);
-        $email = $_SESSION['email'];
-        $mail=$_POST['email'];
+        
+        
        // $status=$_SESSION['status'];
        /* $_SESSION['nom'] = $_POST['firstName'] ;
 		$_SESSION['id'] = $_POST['userID'] ;
         $_SESSION['e']=$_POST['email'];
 		$_SESSION['prenom']=$_POST['lastName'] ;*/
         
-       $userC->verif_ban($email);
+       
+        //$userC->verif_ban($email);
+       
+       
+       
        /*  if($verif==true&& $email==true){
             header('Location: login.php'); 
         }
