@@ -1,3 +1,5 @@
+"phpmailer/phpmailer": "^6.5"
+
 {
     "name": "phpmailer/phpmailer",
     "type": "library",

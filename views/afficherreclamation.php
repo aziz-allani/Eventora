@@ -392,11 +392,15 @@
               
               <button class="btn btn-warning"><a href="afficherfront.php">Front page</a></button>
               <button class="btn btn-warning"><a href="PDF1.php">Telecharger en PDF</a></button>
+              <button class="btn btn-warning"><a href="recherchereclamation.php">Recherche</a></button>
 
              <hr>
              
              
             </div>
+
+
+             
                            <div class="panel-body">
                                 <div class="table-responsive">
                                             <table class="table table-striped table-bordered table-hover" >
@@ -406,11 +410,12 @@
 				                            <th>name</th>
 				                            <th>lastname</th>
                                             <th>email</th>
-                                            <th>sujet</th>
+                                            <th>Etat</th>
                                             <th>Message</th>
 				                            <th>supprimer</th>
 				                            <th>modifier</th>
                                             <th>Reply</th>
+                                      
 			                               </tr>
 
 			                                <?PHP
@@ -433,7 +438,10 @@
 					                   <td>
 						            <a href="modifiereclamation.php?id=<?PHP echo $user['id']; ?>"> Modifier </a>
 					                  </td>
-                                      <td><a href="ajouterreponse.php?idr="<?PHP echo $user['id']; ?>> Reply  </a></td>
+                                      <td><a href="ajouterreponse.php?id="> Reply  </a></td>
+                                   
+                                      
+                                    
 				                        </tr>
 			                            <?PHP
                                              }
@@ -459,6 +467,15 @@
     </div>
     <!-- /. WRAPPER  -->
     <!-- JS Scripts-->
+    <div id="google_translate_element"></div>
+    <script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+</script>
+ 
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ 
     <!-- jQuery Js -->
     <script src="assetsB/js/jquery-1.10.2.js"></script>
     <!-- Bootstrap Js -->

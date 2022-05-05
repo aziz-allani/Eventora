@@ -4,6 +4,7 @@ $subject = "Email Test via PHP using Localhost";
 $body = "Please,recheck my REPORT!";
 $sender = "From:ghofranesoltani29@gmail.com";
 if(mail($receiver, $subject, $body, $sender)){
+ 
     echo "Email sent successfully to admin";
 }else{
     echo "Sorry, failed while sending mail!";
@@ -182,6 +183,7 @@ if(mail($receiver, $subject, $body, $sender)){
   <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
 
   <!-- JavaScript Libraries -->
+ 
   <script src="lib/jquery/jquery.min.js"></script>
   <script src="lib/jquery/jquery-migrate.min.js"></script>
   <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>

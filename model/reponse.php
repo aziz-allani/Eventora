@@ -12,8 +12,8 @@
 
 
 		
-		function __construct(string $mail, string  $reponseR,string $reponse){
-			$this->mail=$mail;
+		function __construct( string  $reponseR,string $reponse){
+			
             $this->reponseR=$reponseR;
 			$this->reponse=$reponse;
 			

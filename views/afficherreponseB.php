@@ -346,19 +346,20 @@
           <div class="row">
             <div class="col-md-12">
               <h1 class="page-header">
-                Répondre <small>La Reclamation</small>
+                Affichage <small>des reponses</small>
               </h1>
             </div>
           </div>
           <!-- /. ROW  -->
           <button ><a href="afficherreclamation.php">Retour</a></button>
-          <button ><a href="afficherreponse.php">Afficher les reponses</a></button>
+          <button ><a href="recherchereponse.php">Recherche</a></button>
         <hr>
         <table class="table table-striped table-bordered table-hover" >
                                             <tr>
+                                              
 				                            <th>Id</th>
-                                    <th>User Mail</th>
-                                            <th>reglement</th>
+                                    
+                                            <th>Etat</th>
                                             <th>reponse</th>
                                             <th>supprimer</th>
                                             <th>modifier</th>
@@ -369,7 +370,7 @@
 			                                ?>
 				                        <tr>
 					                         <td><?PHP echo $user['idr']; ?></td>
-					                         <td><?PHP echo $user['mail']; ?></td>
+					                       
                                                 <td><?PHP echo $user['reponseR']; ?></td>
                                                 <td><?PHP echo $user['reponse']; ?></td>
 					                            <td>

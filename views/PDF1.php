@@ -2,23 +2,34 @@
 <?PHP
 	include "../controller/reclamationC.php";
     include "../controller/reponseC.php";
-
+//include "../PDF1",
     $message = '';
 
     $connect = new PDO("mysql:host=localhost;dbname=reclamation", "root", "");
           
-  
+              //require '../views/create-dynamic-pdf-send-as-attachment-with-email-in-php-demo/src/Exception.php';
               require '../views/create-dynamic-pdf-send-as-attachment-with-email-in-php-demo/credential.php';
+
+              
       
         if(isset($_POST["action"]))
         {
           include('../views/create-dynamic-pdf-send-as-attachment-with-email-in-php-demo/pdf.php');
           $file_name = md5(rand()) . '.pdf';
           $html_code = '<link rel="stylesheet" href="bootstrap.min.css">';
+          $html_code .="";
+          $html_code .="  ";
+         
+          
+          $html_code .="<hr>";
           $html_code .= fetch_customer_data($connect);
+
+          //C:/xampp/htdocs/reveal123(ajouter+afficher+supprimer)/reveal123/views/img/llogo.png
           $pdf = new Pdf();
           $pdf->load_html($html_code);
           $pdf->render();
+         
+       
           $file = $pdf->output();
           file_put_contents($file_name, $file);
         }
@@ -379,7 +390,8 @@
                                          
 <form method="post">
 <button class="btn btn-warning"><a href="afficherreclamation.php">Retour à la liste</a></button>
-<button class="btn btn-warning" onclick="window.print();" >Imprimer</button>
+
+<a  href="print.php" id="submit" class="btn btn-warning" >imprimer</a>
     <input type="submit" name="action" class="btn btn-warning" value="Télécharger PDF sous ce format : " /><?php echo $message; ?>
               
               </form>
@@ -401,14 +413,20 @@
           $statement->execute();
           $result = $statement->fetchAll();
           $output = '
-          <div class="table-responsive">
-         
-         
+          <div class="table-responsive" >
+          <h1 style="text-align:center" >Table de reclamations <small>INNOVATORS</small> </h1>
+          <hr>
+          <h2 style="text-align:center;margin:60px 0px 0px 0px" >::Innovators@esprit.tn::  </h2>
+          <hr>
+       
+        
   
-            <table border=1 class="table table-striped table-bordered table-hover">
-            
-            <thead>
+            <table border=1  class="table table-striped table-bordered" style=" width=100%; margin:60px 0px 0px 150px ">
+           
+            <thead > 
+           
               <tr>
+              
                 <th>id</th>
                 <th>Date</th>
                 <th>name</th>
@@ -421,13 +439,14 @@
               </tr>
               </thead>		
               <tbody>
-  
+          
           ';
                   foreach($result as $reclamation){
             
             
                 $output .= '
               <tr>
+          
                   <td>'.$reclamation['id'].'</td>
                   <td>'.$reclamation['date'].'</td>
                   <td>'.$reclamation['name'].'</td>
@@ -437,11 +456,14 @@
                   <td>'.$reclamation['message'].'</td>
        
               </tr>
+              
         </tbody>
+       
         ';
       }
       $output .= '
         </table>
+       
       </div>
       ';
       return $output; 

@@ -2,6 +2,7 @@
   include_once "../model/reclamation.php";
   include_once "../controller/reclamationC.php";
 
+  
   $error="";
     // create user
     $user = null;
@@ -33,6 +34,7 @@
                 $_POST['message']
             );
             $userC->ajouterReclamation($user);
+            $userC->sendmail($user);
             
         }
         else

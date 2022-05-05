@@ -15,7 +15,7 @@
 
 
 	$utilisateurC=new reclamationC();
-	$listeUsers=$utilisateurC->afficherReclamations2();
+	$listeUsers=$utilisateurC->afficherReclamations();
     $error="";
 ?>
 
@@ -163,6 +163,7 @@
                                             <th>email</th>
                                             <th>sujet</th>
                                             <th>Message</th>
+                                            <th>Replys</th>
 				                           
                                             
 
@@ -179,6 +180,7 @@
 					                         <td><?PHP echo $user['email']; ?></td>
                                                 <td><?PHP echo $user['sujet']; ?></td>
                                             <td><?PHP echo $user['message']; ?></td>
+                                            <td><a href="afficherreponse.php?idr="<?PHP echo $user['id']; ?>> Voir Réponse  </a></td>
 					                   
 					               
                    

@@ -1,12 +1,13 @@
 <?PHP
 	include "../config2.php";
 	require_once '../model/reponse.php';
+	
 
 	class reponseC {
 		
 		function ajouterReponse($Utilisateur){
-			$sql="INSERT INTO reponse ( reponseR,reponse,mail) 
-			VALUES ( :reponseR, :reponse , :mail)";
+			$sql="INSERT INTO reponse ( reponseR,reponse) 
+			VALUES ( :reponseR, :reponse )";
 			$db = config2::getConnexion();
 			try{
 				$query = $db->prepare($sql);
@@ -15,17 +16,21 @@
 					
 					'reponseR' => $Utilisateur->getReponseR(),
 					'reponse' => $Utilisateur->getReponse(),
-					'mail' => $Utilisateur->getMail(),
+					
+				
 				]);			
 			}
 			catch (Exception $e){
 				echo 'Erreur: '.$e->getMessage();
 			}			
 		}
+
+	
 		
 		function afficherReponseF(){
 			//SELECT id_client, nom, prenom, ville FROM ville INNER JOIN email ON ville.id_client = email.id_client
-			$sql="SELECT * FROM reponse INNER JOIN reclamation ON reponse.mail=reclamation.email";
+			$sql="SELECT * FROM reponse INNER JOIN reclamation ON reponse.idr=reclamation.id ";
+	//	$sql="SELECT * FROM reponse ";
 			$db = config2::getConnexion();
 			try{
 				$liste = $db->query($sql);
@@ -90,6 +95,7 @@
 		}
 		function recupererReponse($id){
 			$sql="SELECT * from reponse where idr=$id";
+		
 			$db = config2::getConnexion();
 			try{
 				$query=$db->prepare($sql);
@@ -117,6 +123,63 @@
 				die('Erreur: '.$e->getMessage());
 			}
 		}
+
+
+		public function recherchereponse($searchR)
+        {
+            $sql=" SELECT * FROM reponse where idr like '$searchR' ";
+    
+            //global $db;
+            $db =Config::getConnexion();
+    
+            try{
+                $result=$db->query($sql);
+    
+                return $result;
+    
+            }
+            catch (Exception $e){
+                die('Erreur: '.$e->getMessage());
+            }
+        }
+
+
+		function trireponse($tri) {
+            try {
+				$db = config::getConnexion();
+                $query = $db->prepare(
+                    'SELECT * FROM reponse'
+                );
+                if (isset($tri))
+                {if ($tri=="a")
+                {$query = $db->prepare(
+                    'SELECT * FROM reponse ORDER BY idr DESC'
+                );}
+
+                    if ($tri=="b")
+                    {$query = $db->prepare(
+                        'SELECT * FROM reponse ORDER BY reponse ASC '
+                    );}
+                  
+                    if ($tri=="c")
+                    {$query = $db->prepare(
+                        'SELECT * FROM reponse ORDER BY reponse DESC '
+                    );}
+					
+                }
+
+                $query->execute();
+                return $query->fetchAll();
+            } catch (PDOException $e) {
+                $e->getMessage();
+            }
+
+		}
+
+
+
+
+
 		
 	}
 

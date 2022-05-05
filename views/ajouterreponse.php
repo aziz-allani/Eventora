@@ -2,24 +2,26 @@
   include_once "../model/reponse.php";
   include_once "../controller/reponseC.php";
 
+
   $error="";
     // create user
     $user = null;
 
     // create an instance of the controller
     $userC = new reponseC();
+   
     if (
-      isset($_POST["mail"]) && 
+      
         isset($_POST["reponseR"]) && 
         isset($_POST["reponse"])
     ) {
         if (
-          !empty($_POST["mail"]) &&
+        
             !empty($_POST["reponseR"]) &&
             !empty($_POST["reponse"])
         ) {
             $user = new reponse(
-              $_POST['mail'],
+             
                 $_POST['reponseR'],
                 $_POST['reponse']
             );
@@ -386,6 +388,8 @@
         <div id="error">
             <?php echo $error; ?>
         </div>
+
+  
         
         <form action="" method="POST">
             <table class="table table-striped table-bordered table-hover" border="1" align="center">
@@ -393,14 +397,14 @@
                 <tr>
                     <td rowspan='3' colspan='1'>Cordonnés</td>
                     <td>
-                        <label for="nom">Client Mail:
+                        <label for="nom">id
                         </label>
                     </td>
-                    <td><input type="string"   name="mail" id="mail" ></td>
+                    <td><input type="text" name="idr" id="id"   disabled></td>
                 </tr>
                 <tr>
                     <td>
-                        <label for="text">Reponse
+                        <label for="text">Etat
                         </label>
                     </td>
                     <td><input type="text" name="reponseR" id="reponseR" required
@@ -428,6 +432,7 @@
                 </tr>
             </table>
         </form>
+  
 		
         <!-- /. PAGE INNER  -->
   

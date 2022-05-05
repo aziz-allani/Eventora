@@ -142,8 +142,8 @@
 <table class="table table-striped table-bordered table-hover" >
                                             <tr>
 				                            <th>Id</th>
-                                    <th>Mail </th>
-                                            <th>reglement</th>
+                                    
+                                            <th>Sujet</th>
                                             <th>reponse</th>
                                             
 			                               </tr>
@@ -153,7 +153,7 @@
 			                                ?>
 				                            <tr>
 					                         <td><?PHP echo $user['idr']; ?></td>
-					                         <td><?PHP echo $user['mail']; ?></td>
+					                    
                                                 <td><?PHP echo $user['reponseR']; ?></td>
                                             <td><?PHP echo $user['reponse']; ?></td>
 					                   
