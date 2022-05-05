@@ -297,7 +297,13 @@
                     </div>
                 </div>
 
+<?php 
+include '../Core/EventCore.php'; 
+$eve=new EventCore;
+$liste=$eve->afficherevent()['liste'];
+$types=$eve->afficherevent()['types'];
 
+?>
 
 <form action="../Core/addevent.php" method="post" enctype="multipart/form-data">
     <table border="1">
@@ -327,17 +333,22 @@
         </tr>
 
         <tr>
+            <td>Image : </td>
+            <td><select type="file" name="type" >
+                <option value="">choose a type</option>
+                <?php foreach($types as $type) { ?>
+                    <option value="<?= $type['id']?>"> <?= $type['type'] ?></option>
+                <?php } ?>
+            </select></td>
+        </tr>
+
+        <tr>
             <td><input type="submit" name="submit" value="Confirmer" ></td>
         </tr>
 
     </table>
 </form>
-<?php 
-include '../Core/EventCore.php'; 
-$eve=new EventCore;
-$liste=$eve->afficherevent();
 
-?>
 
 
 
@@ -353,8 +364,8 @@ $liste=$eve->afficherevent();
           <th>Date</th>
           <th>Lieu</th>
           <th>Image</th>
-          <th>type</th>
-          <th>contenu</th>
+          <th>Type</th>
+
         
           <th colspan="2">Action</th>
         
@@ -372,7 +383,7 @@ $liste=$eve->afficherevent();
                               <td><?php echo $event['lieu']; ?></td>
                               <td><?php echo $event['image']; ?></td>
                               <td><?php echo $event['type']; ?></td>
-                             <td><?php echo $event['contenu']; ?></td>
+ 
                            
                     
                                 <td>

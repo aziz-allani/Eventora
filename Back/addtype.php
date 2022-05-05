@@ -296,7 +296,12 @@
                 </div>
 
 
-
+<?php 
+    include '../Core/typeCore.php'; 
+    $eve=new typeCore;
+    $liste=$eve->affichertype()['liste'];
+    $events=$eve->affichertype()['events'];
+?>
 <form action="../Core/addtype.php" method="post" enctype="multipart/form-data">
     <table border="1">
         <tr>
@@ -306,7 +311,13 @@
 
         <tr>
             <td>contenu : </td>
-            <td><input type="text" name="contenu" required minlength="4"></td>
+            <!-- <td><input type="text" name="contenu" required minlength="4"></td> -->
+            <td><select name="contenu" style="width: 100%">
+                <option value="">choose event</option>
+                <?php foreach($events as $event) { ?>
+                <option value="<?= $event['titre'] ?>"><?= $event['titre'] ?></option>
+                <?php } ?>
+            </select></td>
         </tr>
 
         <tr>
@@ -315,12 +326,7 @@
 
     </table>
 </form>
-<?php 
-include '../Core/typeCore.php'; 
-$eve=new typeCore;
-$liste=$eve->affichertype();
 
-?>
 
 
 

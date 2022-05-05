@@ -19,9 +19,9 @@ class EventCore {
     }
 
 
-    function addEvent($titre,$description,$date,$lieu,$image)
+    function addEvent($titre,$description,$date,$lieu,$image,$type)
     {
-        $sql="INSERT INTO event values (null,:titre,:description,:date,:lieu,:image)";
+        $sql="INSERT INTO event values (null,:titre,:description,:date,:lieu,:image,:type)";
 		$db = config::getConnexion();
 		try{
 		
@@ -31,6 +31,7 @@ class EventCore {
         $req->bindValue(':date',$date);
         $req->bindValue(':lieu',$lieu);
         $req->bindValue(':image',$image);
+        $req->bindValue(':type',$type);
 
 		$req->execute();
            
@@ -42,15 +43,25 @@ class EventCore {
 
     function afficherevent(){
 			
-        $sql="SELECT * FROM event,typeevent where event.id=typeevent.id";
+        $sql="SELECT event.*, te.type FROM event join typeevent te on te.id = event.id_type";
         $db = config::getConnexion();
         try{
             $liste = $db->query($sql);
-            return $liste;
         }
         catch (Exception $e){
             die('Erreur: '.$e->getMessage());
         }	
+
+        $sql="SELECT * FROM typeevent";
+        $db = config::getConnexion();
+        try{
+            $types = $db->query($sql);
+        }
+        catch (Exception $e){
+            die('Erreur: '.$e->getMessage());
+        }	
+
+        return ['liste' => $liste, 'types' => $types];
     }
 
 function supprimerevent($id){

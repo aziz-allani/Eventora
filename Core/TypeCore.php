@@ -48,11 +48,23 @@ class TypeCore {
         $db = config::getConnexion();
         try{
             $liste = $db->query($sql);
-            return $liste;
+            
         }
         catch (Exception $e){
             die('Erreur: '.$e->getMessage());
-        }	
+        }
+
+        $sql="SELECT * FROM event";
+        $db = config::getConnexion();
+        try{
+            $events = $db->query($sql);
+            
+        }
+        catch (Exception $e){
+            die('Erreur: '.$e->getMessage());
+        }
+        
+        return ["liste" => $liste, "events" => $events];
     }
 
 function supprimertype($id){
