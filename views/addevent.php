@@ -341,7 +341,7 @@ if (isset($_GET["tri"]))
         </tr>
 
         <tr>
-            <td>Type : </td>
+            <td>Type eeee: </td>
             <td><select type="file" name="type" >
                 <option value="">choose a type</option>
                 <?php foreach($types as $type) { ?>
