@@ -341,7 +341,7 @@ $listepanier=$panier1C->afficherPanier1();
 								<td >  <?php echo $row['somme']  ?> DT </td>
 								
 								
-								<td class="action" data-title="Remove"><a href="supprimerpanier.php?id=<?php echo $row['idpan'];?>">supprimer <i class="ti-trash remove-icon"></i></a></td>
+								<td class="action" data-title="Remove"><a href="supprimerpanierB.php?id=<?php echo $row['idpan'];?>">supprimer <i class="ti-trash remove-icon"></i></a></td>
                                 <td> <form method="POST" action="modifierpanier.php">
                                <button   type="submit"  class="btn btn-main text-center">Modifier Produit</button>
                             

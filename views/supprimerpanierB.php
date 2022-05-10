@@ -1,6 +1,6 @@
 <?php
-include 'model/pan.php';
-include 'controller/panier1.php';
+include '../model/pan.php';
+include '../controller/panier1.php';
 
 
 if (isset($_GET["id"]))

@@ -32,46 +32,55 @@ class panier1C{
 			}	
 	}
 	function supprimerpanier1($idpan){
-		$sql="DELETE  from pan where  id_pan=:id_pan";
+		$sql="DELETE  from pan where  idpan=:idpan";
 		
 		$db = config::getConnexion();
 		try{
 			
 		$req=$db->prepare($sql);
-			$req->bindValue(':id_panier1',$id_panier1);
+			$req->bindValue(':idpan',$idpan);
  	    $req->execute();
 		}
         catch (Exception $e){
             die('Erreur: '.$e->getMessage());
 		}
 	}
-		function modifierpanier1($panier1,$id_panier1){
-				try {
-				$db = config::getConnexion();
-				$query = $db->prepare(
-					'UPDATE panier1 SET 
-					    idpan=:idpan,
-					    somme=:somme,
-					    id_article=:id_article,
-				
-					WHERE id_panier1 = :id_panier1'
-				);
-				$query->execute([
-					'id_panier1' => $id_panier1,
-					 'idpan' => $panier1->getidpan(),
-					 'somme' => $panier1->getsomme(),
-					 'id_article' => $panier1->getid_article(),
-
+	function modifierpanier1($panier1, $idpan){
+		try {
+			$db = config::getConnexion();
+			$query = $db->prepare(
+				'UPDATE pan SET
+				 
+					somme= :somme 
 					
-				]);
-				echo $query->rowCount() . " records UPDATED successfully <br>";
-			} catch (PDOException $e) {
-				$e->getMessage();
-			}
+				WHERE idpan= :idpan'
+			);
+			$query->execute([
+				
+				'somme' => $panier1->getsomme(),
+				'idpan' => $idpan
+			]);
+			echo $query->rowCount() . " records UPDATED successfully <br>";
+		} catch (PDOException $e) {
+			$e->getMessage();
+		}
+	}
+		function recupererpanier1($idpan){
+			$sql="SELECT * from pan where idpan=$idpan";
+			$db = config::getConnexion();
+			try{
+				$query=$db->prepare($sql);
+				$query->execute();
 
+				$panier1=$query->fetch();
+				return $panier1;
+			}
+			catch (Exception $e){
+				die('Erreur: '.$e->getMessage());
+			}
 		}
 		function rechercherpanier1($id_panier1){
-			$sql="SELECT * from panier1 where id_panier1=$id_panier1";
+			$sql="SELECT * from pan where id_panier1=$id_panier1";
 			$db = config::getConnexion();
 			try{
 				$query=$db->prepare($sql);
